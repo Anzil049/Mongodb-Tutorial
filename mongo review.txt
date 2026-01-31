@@ -1,0 +1,269 @@
+test> use office
+switched to db office
+office> db.office.find()
+
+office> db.employees.find()
+[
+  {
+    _id: ObjectId('6911dbbf9d9117f87a63b112'),
+    name: 'Anzil',
+    age: 18,
+    department: 'development',
+    salary: 40000,
+    address: { city: 'tirur', state: 'kerala', pincode: 676102 },
+    skills: [ 'HTML', 'CSS', 'JS', 'Node.js' ]
+  },
+  {
+    _id: ObjectId('6911dbbf9d9117f87a63b113'),
+    name: 'Jaseer',
+    age: 24,
+    department: 'development',
+    salary: 30000,
+    address: { city: 'tirur', state: 'kerala', pincode: 676102 },
+    skills: [ 'HTML', 'Node.js' ]
+  },
+  {
+    _id: ObjectId('6911dbbf9d9117f87a63b115'),
+    name: 'Lidhun',
+    age: 24,
+    department: 'IT',
+    salary: 32000,
+    address: { city: 'tirur', state: 'kerala', pincode: 676102 },
+    skills: [ 'HTML', 'Flutter', 'Dart' ]
+  },
+  {
+    _id: ObjectId('6911dbbf9d9117f87a63b116'),
+    name: 'Swalih',
+    age: 22,
+    department: 'IT',
+    salary: 30000,
+    address: { city: 'tirur', state: 'kerala', pincode: 676102 },
+    skills: [ 'HTML', 'Numpy', 'Pandas' ]
+  }
+]
+office> db.employees.find({},{_id:0,name:1,department:1})
+[
+  { name: 'Anzil', department: 'development' },
+  { name: 'Jaseer', department: 'development' },
+  { name: 'Lidhun', department: 'IT' },
+  { name: 'Swalih', department: 'IT' }
+]
+office> db.employees.find({},{skills:{$in:"Flutter"}})
+MongoServerError[Location16020]: Expression $in takes exactly 2 arguments. 1 were passed in.
+office> db.employees.find({},{skills:"Flutter"})
+[
+  { _id: ObjectId('6911dbbf9d9117f87a63b112'), skills: 'Flutter' },
+  { _id: ObjectId('6911dbbf9d9117f87a63b113'), skills: 'Flutter' },
+  { _id: ObjectId('6911dbbf9d9117f87a63b115'), skills: 'Flutter' },
+  { _id: ObjectId('6911dbbf9d9117f87a63b116'), skills: 'Flutter' }
+]
+office> db.employees.find({},{skills:{$incl:"Flutter"})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:46)
+
+> 1 | db.employees.find({},{skills:{$incl:"Flutter"})
+    |                                               ^
+  2 |
+
+office> db.employees.find({},{skills:{$incl:"Flutter"}})
+MongoServerError[Location31325]: Unknown expression $incl
+office> db.employees.find({skills:"Flutter"}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:36)
+
+> 1 | db.employees.find({skills:"Flutter"}})
+    |                                     ^
+  2 |
+
+office> db.employees.find({skills:"Flutter"})
+[
+  {
+    _id: ObjectId('6911dbbf9d9117f87a63b115'),
+    name: 'Lidhun',
+    age: 24,
+    department: 'IT',
+    salary: 32000,
+    address: { city: 'tirur', state: 'kerala', pincode: 676102 },
+    skills: [ 'HTML', 'Flutter', 'Dart' ]
+  }
+]
+office> db.createCollection("courses")
+{ ok: 1 }
+office> db.courses.insertMany([)
+...   {
+...     _id: 1,
+...     title: "Node.js Mastery",
+...     category: "Backend",
+...     instructor: "John Doe",
+...     price: 120,
+...     students: [
+...       { name: "Alice", country: "India", score: 85 },
+...       { name: "Bob", country: "USA", score: 90 }
+...     ],
+...     tags: ["node", "javascript", "backend"],
+...     rating: 4.5
+...   },
+...   {
+...     _id: 2,
+...     title: "MongoDB Deep Dive",
+...     category: "Database",
+...     instructor: "Jane Smith",
+...     price: 150,
+...     students: [
+...       { name: "Charlie", country: "India", score: 88 },
+...       { name: "David", country: "Canada", score: 92 },
+...       { name: "Eva", country: "India", score: 78 }
+...     ],
+...     tags: ["mongo", "nosql", "database"],
+...     rating: 4.7
+...   },
+...   {
+...     _id: 3,
+...     title: "Angular Frontend",
+...     category: "Frontend",
+...     instructor: "Rahul",
+...     price: 100,
+...     students: [
+...       { name: "Alice", country: "India", score: 95 },
+...       { name: "Frank", country: "UK", score: 89 }
+...     ],
+...     tags: ["angular", "frontend", "typescript"],
+...     rating: 4.2
+...   }
+... ]
+Uncaught:
+SyntaxError: Unexpected token (1:23)
+
+> 1 | db.courses.insertMany([)
+    |                        ^
+  2 |   {
+  3 |     _id: 1,
+  4 |     title: "Node.js Mastery",
+
+office> db.courses.insertMany([
+...   {
+...     _id: 1,
+...     title: "Node.js Mastery",
+...     category: "Backend",
+...     instructor: "John Doe",
+...     price: 120,
+...     students: [
+...       { name: "Alice", country: "India", score: 85 },
+...       { name: "Bob", country: "USA", score: 90 }
+...     ],
+...     tags: ["node", "javascript", "backend"],
+...     rating: 4.5
+...   },
+...   {
+...     _id: 2,
+...     title: "MongoDB Deep Dive",
+...     category: "Database",
+...     instructor: "Jane Smith",
+...     price: 150,
+...     students: [
+...       { name: "Charlie", country: "India", score: 88 },
+...       { name: "David", country: "Canada", score: 92 },
+...       { name: "Eva", country: "India", score: 78 }
+...     ],
+...     tags: ["mongo", "nosql", "database"],
+...     rating: 4.7
+...   },
+...   {
+...     _id: 3,
+...     title: "Angular Frontend",
+...     category: "Frontend",
+...     instructor: "Rahul",
+...     price: 100,
+...     students: [
+...       { name: "Alice", country: "India", score: 95 },
+...       { name: "Frank", country: "UK", score: 89 }
+...     ],
+...     tags: ["angular", "frontend", "typescript"],
+...     rating: 4.2
+...   }
+... ])
+{ acknowledged: true, insertedIds: { '0': 1, '1': 2, '2': 3 } }
+office> db.courses.find()
+[
+  {
+    _id: 1,
+    title: 'Node.js Mastery',
+    category: 'Backend',
+    instructor: 'John Doe',
+    price: 120,
+    students: [
+      { name: 'Alice', country: 'India', score: 85 },
+      { name: 'Bob', country: 'USA', score: 90 }
+    ],
+    tags: [ 'node', 'javascript', 'backend' ],
+    rating: 4.5
+  },
+  {
+    _id: 2,
+    title: 'MongoDB Deep Dive',
+    category: 'Database',
+    instructor: 'Jane Smith',
+    price: 150,
+    students: [
+      { name: 'Charlie', country: 'India', score: 88 },
+      { name: 'David', country: 'Canada', score: 92 },
+      { name: 'Eva', country: 'India', score: 78 }
+    ],
+    tags: [ 'mongo', 'nosql', 'database' ],
+    rating: 4.7
+  },
+  {
+    _id: 3,
+    title: 'Angular Frontend',
+    category: 'Frontend',
+    instructor: 'Rahul',
+    price: 100,
+    students: [
+      { name: 'Alice', country: 'India', score: 95 },
+      { name: 'Frank', country: 'UK', score: 89 }
+    ],
+    tags: [ 'angular', 'frontend', 'typescript' ],
+    rating: 4.2
+  }
+]
+office> db.createCollection("instructors")
+{ ok: 1 }
+office> db.instructors.insertMany(Jino Devasia
+... 2:52 PM
+... [
+...   { name: "John Doe", experience: 5, country: "USA" },
+...   { name: "Jane Smith", experience: 7, country: "Canada" },
+...   { name: "Rahul", experience: 4, country: "India" }
+...
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:31)
+
+> 1 | db.instructors.insertMany(Jino Devasia
+    |                                ^
+  2 | 2:52 PM
+  3 | [
+  4 |   { name: "John Doe", experience: 5, country: "USA" },
+
+office> db.instructors.insertMany([
+...   { name: "John Doe", experience: 5, country: "USA" },
+...   { name: "Jane Smith", experience: 7, country: "Canada" },
+...   { name: "Rahul", experience: 4, country: "India" }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6918475001e37370ac63b112'),
+    '1': ObjectId('6918475001e37370ac63b113'),
+    '2': ObjectId('6918475001e37370ac63b114')
+  }
+}
+office> db.courses.aggregate([
+... {$lookup:{
+... from:"instructors",
+... localfield:"instructors",
+... foreignField:"name",
+... as:"instructors"}
+... }
+... ])
+MongoServerError[IDLUnknownField]: BSON field '$lookup.localfield' is an unknown field.
+office>                                                                                                                 
